@@ -6,6 +6,7 @@ const path = require('path');
 const ownersRoutes =  require('./routes/owners.routes');
 const productsRoutes = require('./routes/products.routes');
 const usersRoutes = require('./routes/users.routes');
+const indexRoute = require('./routes/index');
 
 const db = require("./config/mongoose-connection");
 
@@ -15,6 +16,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.set('view engine', 'ejs');
 
+app.use('/', indexRoute);
 app.use('/owners', ownersRoutes);
 app.use('/users', usersRoutes);
 app.use('/products', productsRoutes);
